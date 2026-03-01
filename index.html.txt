@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVA EXPRESS | Konya Moto Kurye</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #0f0f0f; color: white; }
+        .gold-text { color: #facc15; }
+        .bg-gold { background-color: #facc15; }
+        .map-overlay { background: rgba(0,0,0,0.6); backdrop-filter: blur(2px); }
+        .menu-transition { transition: all 0.3s ease-in-out; }
+    </style>
+</head>
+<body>
+
+    <nav class="sticky top-0 z-50 bg-black border-b border-yellow-600 p-4 shadow-2xl">
+        <div class="container mx-auto flex justify-between items-center">
+            <img src="https://i.ibb.co/Xf8Y6S1/1000007058.jpg" alt="Nova Express Logo" class="h-12 w-auto">
+            <button onclick="toggleMenu()" class="text-yellow-500 text-3xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobileMenu" class="hidden fixed inset-0 z-40 bg-black bg-opacity-95 flex flex-col items-center justify-center space-y-8 text-2xl font-bold">
+        <button onclick="toggleMenu()" class="absolute top-6 right-6 text-yellow-500 text-4xl">&times;</button>
+        <a href="#iletisim" onclick="toggleMenu()" class="hover:text-yellow-500 uppercase">İletişim</a>
+        <a href="https://wa.me/905304464578" onclick="toggleMenu()" class="hover:text-yellow-500 uppercase">WhatsApp Destek</a>
+        <a href="#projemiz" onclick="toggleMenu()" class="hover:text-yellow-500 uppercase">Projemiz Nedir</a>
+        <a href="#hakkimizda" onclick="toggleMenu()" class="hover:text-yellow-500 uppercase">Hakkımızda</a>
+        <a href="#sosyal" onclick="toggleMenu()" class="hover:text-yellow-500 uppercase">Sosyal Medya</a>
+    </div>
+
+    <header class="relative h-[80vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 opacity-40">
+            <img src="https://www.haritahane.com/images/konya.jpg" class="w-full h-full object-cover grayscale contrast-125" alt="Konya Map">
+        </div>
+        <div class="map-overlay absolute inset-0"></div>
+        
+        <div class="relative z-10 text-center px-4">
+            <img src="https://i.ibb.co/Xf8Y6S1/1000007058.jpg" alt="Logo" class="mx-auto h-32 md:h-48 mb-6 drop-shadow-[0_0_15px_rgba(250,204,21,0.5)]">
+            <h2 class="text-4xl md:text-6xl font-black italic tracking-tighter mb-4">KONYA'NIN HIZI <span class="gold-text">NOVA EXPRESS</span></h2>
+            <div class="flex justify-center gap-4 text-xs md:text-lg font-bold">
+                <span class="border border-yellow-500 px-3 py-1 rounded">SELÇUKLU</span>
+                <span class="border border-yellow-500 px-3 py-1 rounded">MERAM</span>
+                <span class="border border-yellow-500 px-3 py-1 rounded">KARATAY</span>
+            </div>
+        </div>
+    </header>
+
+    <section id="iletisim" class="py-20 px-6 bg-zinc-900 border-t border-yellow-900">
+        <div class="max-w-4xl mx-auto text-center">
+            <h3 class="text-3xl font-black gold-text mb-10 uppercase italic">İletişim Bilgileri</h3>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-6 bg-black rounded-2xl border border-gray-800 shadow-lg">
+                    <i class="fas fa-user gold-text text-3xl mb-4"></i>
+                    <p class="text-gray-400">Şirket Sahibi</p>
+                    <p class="font-bold">Ali Akbulut</p>
+                </div>
+                <div class="p-6 bg-black rounded-2xl border border-gray-800 shadow-lg">
+                    <i class="fas fa-map-marker-alt gold-text text-3xl mb-4"></i>
+                    <p class="text-gray-400">Şirket Adresi</p>
+                    <p class="text-sm">Konya Meram Hadimi Mah. No:18</p>
+                </div>
+                <div class="p-6 bg-black rounded-2xl border border-gray-800 shadow-lg">
+                    <i class="fas fa-phone gold-text text-3xl mb-4"></i>
+                    <p class="text-gray-400">İletişim Hattı</p>
+                    <p class="font-bold">0530 446 4578</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projemiz" class="py-20 px-6">
+        <div class="max-w-4xl mx-auto bg-gradient-to-r from-yellow-500 to-yellow-600 p-1 rounded-3xl">
+            <div class="bg-black p-10 rounded-[22px] text-center">
+                <h3 class="text-3xl font-black mb-6 italic uppercase">PROJEMİZ NEDİR?</h3>
+                <p class="text-xl leading-relaxed mb-6">Nova Express olarak ana amacımız, anlaşmalı olduğumuz restoranlara <span class="gold-text font-bold text-2xl underline">Kurye Tedariği</span> sağlamaktır.</p>
+                <p class="text-gray-400 italic italic">"Bizden fiyat almadan bir başkasına gitmenizi istemeyiz."</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="hakkimizda" class="py-20 px-6 bg-zinc-900">
+        <div class="max-w-4xl mx-auto">
+            <h3 class="text-3xl font-black gold-text mb-8 italic">NOVA EXPRESS HAKKINDA</h3>
+            <div class="space-y-6 text-gray-300 leading-loose">
+                <p><span class="gold-text font-bold">Hızın Yeni Adı, Güvenin Tek Adresi!</span> Nova Express, %100 yerli sermaye ve "Made in Türkiye" gururuyla yola çıktı.</p>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="bg-black p-4 border-l-4 border-yellow-500">✔ <b>Hız:</b> Saniyelerle yarışıyoruz.</div>
+                    <div class="bg-black p-4 border-l-4 border-yellow-500">✔ <b>Güven:</b> Paketiniz bizim emanetimizdir.</div>
+                    <div class="bg-black p-4 border-l-4 border-yellow-500">✔ <b>Şeffaflık:</b> Her an paket takibi.</div>
+                    <div class="bg-black p-4 border-l-4 border-yellow-500">✔ <b>Yerli Güç:</b> Konya'nın lojistik gücü.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sosyal" class="py-20 px-6 text-center">
+        <h3 class="text-2xl font-bold mb-6">BİZİ TAKİP EDİN</h3>
+        <a href="https://instagram.com/nova_expresss" class="inline-flex items-center gap-4 bg-gradient-to-tr from-yellow-500 via-pink-500 to-purple-600 px-8 py-3 rounded-full font-black text-xl shadow-xl hover:scale-105 transition-transform">
+            <i class="fab fa-instagram text-3xl"></i>
+            @nova_expresss
+        </a>
+    </section>
+
+    <a href="https://wa.me/905304464578?text=Merhaba%20Nova%20Express%20fiyat%20bilgisi%20almak%20istiyorum" class="fixed bottom-6 right-6 z-50 bg-green-500 text-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-[0_0_20px_rgba(34,197,94,0.6)] hover:scale-110 transition-transform">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer class="p-10 border-t border-gray-800 text-center text-gray-600 text-sm">
+        <img src="https://i.ibb.co/Xf8Y6S1/1000007058.jpg" class="h-8 mx-auto mb-4 grayscale opacity-50">
+        © 2026 NOVA EXPRESS | Tüm Hakları Saklıdır. <br> Made in Türkiye 🇹🇷
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+    </script>
+</body>
+</html>
